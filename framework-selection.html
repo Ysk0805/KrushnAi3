@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrushnAi - Framework Selection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="framework-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h2>KrushnAi</h2>
+            </div>
+            <div class="nav-menu">
+                <!-- Navigation menu items removed as requested -->
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="nav-link">Sign in</a>
+                <button class="btn-join">Join now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Framework Selection Section -->
+    <section class="framework-section">
+        <div class="framework-container">
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Report Type</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Frameworks</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Data Upload</div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <button class="back-button" id="back-to-report-type">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back to Report Type
+            </button>
+
+            <!-- Header -->
+            <div class="framework-header">
+                <h1 class="framework-title">Select ESG Frameworks</h1>
+                <p class="framework-subtitle">
+                    Choose the frameworks you want your <span id="selected-report-type">report</span> to align with. You can select multiple frameworks.
+                </p>
+            </div>
+
+            <!-- Framework Cards -->
+            <div class="framework-grid">
+                <div class="framework-card" data-framework="gri">
+                    <div class="framework-card-header">
+                        <div class="framework-icon gri-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="framework-checkbox">
+                            <input type="checkbox" id="gri-checkbox" />
+                            <label for="gri-checkbox"></label>
+                        </div>
+                    </div>
+                    <div class="framework-content">
+                        <h3 class="framework-name">GRI Standards</h3>
+                        <p class="framework-description">
+                            Global Reporting Initiative standards for comprehensive sustainability reporting with universal and topic-specific disclosures.
+                        </p>
+                        <div class="framework-tags">
+                            <span class="framework-tag">Universal Standards</span>
+                            <span class="framework-tag">Topic-Specific</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="framework-card" data-framework="sasb">
+                    <div class="framework-card-header">
+                        <div class="framework-icon sasb-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <line x1="9" y1="9" x2="15" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="9" y1="15" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="framework-checkbox">
+                            <input type="checkbox" id="sasb-checkbox" />
+                            <label for="sasb-checkbox"></label>
+                        </div>
+                    </div>
+                    <div class="framework-content">
+                        <h3 class="framework-name">SASB Standards</h3>
+                        <p class="framework-description">
+                            Sustainability Accounting Standards Board framework focusing on financially material ESG factors for investors.
+                        </p>
+                        <div class="framework-tags">
+                            <span class="framework-tag">Industry-Specific</span>
+                            <span class="framework-tag">Investor-Focused</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="framework-card" data-framework="tcfd">
+                    <div class="framework-card-header">
+                        <div class="framework-icon tcfd-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 15V9C3 6.79086 4.79086 5 7 5H17C19.2091 5 21 6.79086 21 9V15C21 17.2091 19.2091 19 17 19H7C4.79086 19 3 17.2091 3 15Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="framework-checkbox">
+                            <input type="checkbox" id="tcfd-checkbox" />
+                            <label for="tcfd-checkbox"></label>
+                        </div>
+                    </div>
+                    <div class="framework-content">
+                        <h3 class="framework-name">TCFD</h3>
+                        <p class="framework-description">
+                            Task Force on Climate-related Financial Disclosures for climate risk assessment and financial impact reporting.
+                        </p>
+                        <div class="framework-tags">
+                            <span class="framework-tag">Climate Risk</span>
+                            <span class="framework-tag">Financial Impact</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="framework-card" data-framework="brsr">
+                    <div class="framework-card-header">
+                        <div class="framework-icon brsr-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="framework-checkbox">
+                            <input type="checkbox" id="brsr-checkbox" />
+                            <label for="brsr-checkbox"></label>
+                        </div>
+                    </div>
+                    <div class="framework-content">
+                        <h3 class="framework-name">BRSR</h3>
+                        <p class="framework-description">
+                            Business Responsibility and Sustainability Reporting framework mandated by SEBI for Indian listed companies.
+                        </p>
+                        <div class="framework-tags">
+                            <span class="framework-tag">India-Specific</span>
+                            <span class="framework-tag">SEBI Mandated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continue Button -->
+            <div class="framework-actions">
+                <button class="continue-button" id="continue-to-upload" disabled>
+                    Continue to Data Upload
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <p class="selection-count" id="selection-count">Select at least one framework to continue</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="footer-brand">KrushnAi</span>
+            </div>
+            <div class="footer-copyright">
+                © 2025 KrushnAi. Built for sustainability consultants.
+            </div>
+        </div>
+    </footer>
+
+    <script src="framework-script.js"></script>
+</body>
+</html>
