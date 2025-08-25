@@ -1,6 +1,6 @@
 // DOM Elements
-const frameworkCards = document.querySelectorAll('.framework-card');
-const frameworkCheckboxes = document.querySelectorAll('.framework-checkbox input[type="checkbox"]');
+let frameworkCards;
+let frameworkCheckboxes;
 const continueButton = document.getElementById('continue-to-upload');
 const selectionCount = document.getElementById('selection-count');
 const selectedReportTypeElement = document.getElementById('selected-report-type');
@@ -32,48 +32,61 @@ function getReportTypeDisplayName(value) {
     return displayNames[value] || value;
 }
 
-// Framework card click handlers
-frameworkCards.forEach(card => {
-    card.addEventListener('click', (event) => {
-        // Don't trigger if clicking directly on checkbox
-        if (event.target.type === 'checkbox') return;
-        
-        const checkbox = card.querySelector('input[type="checkbox"]');
-        checkbox.checked = !checkbox.checked;
-        
-        // Trigger change event
-        checkbox.dispatchEvent(new Event('change'));
-    });
-});
-
-// Checkbox change handlers
-frameworkCheckboxes.forEach(checkbox => {
-    checkbox.addEventListener('change', (event) => {
-        const frameworkCard = event.target.closest('.framework-card');
-        const frameworkType = frameworkCard.dataset.framework;
-        
-        if (event.target.checked) {
-            // Add to selected frameworks
-            if (!selectedFrameworks.includes(frameworkType)) {
-                selectedFrameworks.push(frameworkType);
-            }
-            frameworkCard.classList.add('selected');
+// Setup event handlers
+function setupEventHandlers() {
+    // Get DOM elements
+    frameworkCards = document.querySelectorAll('.framework-card');
+    frameworkCheckboxes = document.querySelectorAll('.framework-checkbox input[type="checkbox"]');
+    
+    // Framework card click handlers
+    frameworkCards.forEach(card => {
+        card.addEventListener('click', (event) => {
+            // Don't trigger if clicking directly on checkbox
+            if (event.target.type === 'checkbox') return;
             
-            // Add selection animation
-            frameworkCard.style.transform = 'scale(1.02)';
-            setTimeout(() => {
-                frameworkCard.style.transform = 'scale(1)';
-            }, 150);
-        } else {
-            // Remove from selected frameworks
-            selectedFrameworks = selectedFrameworks.filter(fw => fw !== frameworkType);
-            frameworkCard.classList.remove('selected');
-        }
-        
-        updateContinueButton();
-        updateSelectionCount();
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            // Trigger change event
+            checkbox.dispatchEvent(new Event('change'));
+        });
     });
-});
+
+    // Checkbox change handlers
+    frameworkCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', (event) => {
+            const frameworkCard = event.target.closest('.framework-card');
+            const frameworkType = frameworkCard.dataset.framework;
+            
+            if (event.target.checked) {
+                // Add to selected frameworks
+                if (!selectedFrameworks.includes(frameworkType)) {
+                    selectedFrameworks.push(frameworkType);
+                }
+                frameworkCard.classList.add('selected');
+                
+                // Add selection animation
+                frameworkCard.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    frameworkCard.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Add unselect functionality
+                addUnselectButton(frameworkCard, frameworkType);
+            } else {
+                // Remove from selected frameworks
+                selectedFrameworks = selectedFrameworks.filter(fw => fw !== frameworkType);
+                frameworkCard.classList.remove('selected');
+                
+                // Remove unselect button
+                removeUnselectButton(frameworkCard);
+            }
+            
+            updateContinueButton();
+            updateSelectionCount();
+        });
+    });
+}
 
 // Update continue button state
 function updateContinueButton() {
@@ -102,6 +115,43 @@ function updateSelectionCount() {
     }
 }
 
+// Add unselect button to framework card
+function addUnselectButton(frameworkCard, frameworkType) {
+    // Check if unselect button already exists
+    if (frameworkCard.querySelector('.unselect-button')) {
+        return;
+    }
+    
+    const unselectButton = document.createElement('button');
+    unselectButton.className = 'unselect-button';
+    unselectButton.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    `;
+    unselectButton.title = 'Unselect framework';
+    
+    // Add click handler
+    unselectButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const checkbox = frameworkCard.querySelector('input[type="checkbox"]');
+        checkbox.checked = false;
+        checkbox.dispatchEvent(new Event('change'));
+    });
+    
+    // Add to framework card header
+    const cardHeader = frameworkCard.querySelector('.framework-card-header');
+    cardHeader.appendChild(unselectButton);
+}
+
+// Remove unselect button from framework card
+function removeUnselectButton(frameworkCard) {
+    const unselectButton = frameworkCard.querySelector('.unselect-button');
+    if (unselectButton) {
+        unselectButton.remove();
+    }
+}
+
 // Continue button functionality
 continueButton.addEventListener('click', () => {
     if (selectedFrameworks.length > 0) {
@@ -117,24 +167,14 @@ continueButton.addEventListener('click', () => {
             const frameworkDisplayNames = {
                 'gri': 'GRI Standards',
                 'sasb': 'SASB Standards',
-                'tcfd': 'TCFD',
-                'brsr': 'BRSR'
+                'tcfd': 'TCFD'
             };
             return frameworkDisplayNames[fw] || fw.toUpperCase();
         });
         
-        // Simulate navigation to data upload page (placeholder)
+        // Navigate to data upload page
         setTimeout(() => {
-            alert(`Selected Frameworks: ${frameworkNames.join(', ')}\n\nNext: Data upload page will be implemented in the next phase.`);
-            
-            // Reset button state
-            continueButton.innerHTML = `
-                Continue to Data Upload
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            `;
-            continueButton.disabled = false;
+            window.location.href = 'data-upload.html';
         }, 1000);
     }
 });
@@ -146,16 +186,18 @@ backButton.addEventListener('click', () => {
 });
 
 // Keyboard accessibility
-frameworkCards.forEach(card => {
-    card.setAttribute('tabindex', '0');
-    
-    card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            card.click();
-        }
+function setupKeyboardAccessibility() {
+    frameworkCards.forEach(card => {
+        card.setAttribute('tabindex', '0');
+        
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                card.click();
+            }
+        });
     });
-});
+}
 
 // Add ripple effect to framework cards
 function addRippleEffect(element) {
@@ -179,9 +221,22 @@ function addRippleEffect(element) {
     });
 }
 
-// Add ripple CSS
+// Add ripple CSS and initialize
 document.addEventListener('DOMContentLoaded', () => {
+    // Setup event handlers first
+    setupEventHandlers();
+    
+    // Debug: Check if all cards are found
+    console.log('Framework cards found:', frameworkCards.length);
+    frameworkCards.forEach((card, index) => {
+        console.log(`Card ${index}:`, card.dataset.framework);
+    });
+    
+    // Add ripple effects
     frameworkCards.forEach(addRippleEffect);
+    
+    // Setup keyboard accessibility
+    setupKeyboardAccessibility();
     
     const style = document.createElement('style');
     style.textContent = `

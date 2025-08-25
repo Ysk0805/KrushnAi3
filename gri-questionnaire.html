@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRI Questionnaire - KrushnAi</title>
+    <link rel="stylesheet" href="gri-questionnaire-styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="brand-text">KrushnAi</span>
+            </div>
+            <div class="nav-menu">
+                <!-- Navigation items removed as per previous requests -->
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn sign-in">Sign in</button>
+                <button class="nav-btn join-now">Join now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="questionnaire-container">
+        <!-- Header Section -->
+        <div class="questionnaire-header">
+            <div class="header-content">
+                <div class="header-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
+                        <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"/>
+                        <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"/>
+                        <polyline points="10,9 9,9 8,9" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>GRI Questionnaire</h1>
+                    <p id="report-type-display">Integrated Report - Data Collection</p>
+                </div>
+            </div>
+            <button class="back-button" id="back-to-data-upload">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+        </div>
+
+        <div class="questionnaire-intro">
+            <p>Please provide detailed responses to the following GRI-aligned questions. Your answers will be used to generate a comprehensive sustainability report that meets GRI standards.</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="questionnaire-main">
+            <!-- Sidebar with GRI Standards -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Sections</h3>
+                </div>
+                
+                <div class="gri-sections">
+                    <!-- GRI 2 - General Disclosures -->
+                    <div class="gri-section active" data-section="gri-2">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span>GRI 2 – General Disclosures</span>
+                        </div>
+                    </div>
+
+                    <!-- GRI 100 Series - Universal Standards -->
+                    <div class="gri-section" data-section="gri-100">
+                        <div class="section-header" data-toggle="gri-100">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                    <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span>GRI 100 Series - Universal</span>
+                            <div class="expand-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="6,9 12,15 18,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="sub-standards" id="gri-100-subs">
+                            <div class="sub-standard" data-standard="gri-101">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 101 – Foundation 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-102">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 102 – General Disclosures 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-103">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 103 – Management Approach 2016</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRI 200 Series - Economic -->
+                    <div class="gri-section" data-section="gri-200">
+                        <div class="section-header" data-toggle="gri-200">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            <span>GRI 200 – Economic</span>
+                            <div class="expand-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="6,9 12,15 18,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="sub-standards" id="gri-200-subs">
+                            <div class="sub-standard" data-standard="gri-201">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 201 – Economic Performance 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-202">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 202 – Market Presence 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-203">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 203 – Indirect Economic Impacts 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-204">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 204 – Procurement Practices 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-205">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 205 – Anti-corruption 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-206">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 206 – Anti-competitive Behavior 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-207">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 207 – Tax 2019</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRI 300 Series - Environmental -->
+                    <div class="gri-section" data-section="gri-300">
+                        <div class="section-header" data-toggle="gri-300">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            <span>GRI 300 – Environmental</span>
+                            <div class="expand-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="6,9 12,15 18,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="sub-standards" id="gri-300-subs">
+                            <div class="sub-standard" data-standard="gri-301">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 301 – Materials 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-302">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 302 – Energy 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-303">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 303 – Water and Effluents 2018</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-304">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 304 – Biodiversity 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-305">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 305 – Emissions 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-306">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 306 – Waste 2020</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-308">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7.5 15 9 16 9 16Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 308 – Supplier Environmental Assessment 2016</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRI 400 Series - Social -->
+                    <div class="gri-section" data-section="gri-400">
+                        <div class="section-header" data-toggle="gri-400">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M23 21V19a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span>GRI 400 – Social</span>
+                            <div class="expand-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="6,9 12,15 18,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="sub-standards" id="gri-400-subs">
+                            <div class="sub-standard" data-standard="gri-401">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 401 – Employment 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-402">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 402 – Labor/Management Relations 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-403">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 403 – Occupational Health and Safety 2018</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-404">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 404 – Training and Education 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-405">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 405 – Diversity and Equal Opportunity 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-406">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 406 – Non-discrimination 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-407">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 407 – Freedom of Association and Collective Bargaining 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-408">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 408 – Child Labor 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-409">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 409 – Forced or Compulsory Labor 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-410">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 410 – Security Practices 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-411">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 411 – Rights of Indigenous Peoples 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-413">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 413 – Local Communities 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-414">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 414 – Supplier Social Assessment 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-415">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 415 – Public Policy 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-416">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 416 – Customer Health and Safety 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-417">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 417 – Marketing and Labeling 2016</span>
+                            </div>
+                            <div class="sub-standard" data-standard="gri-418">
+                                <div class="sub-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 21V19a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="currentColor"/>
+                                        <circle cx="9" cy="7" r="4" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span>GRI 418 – Customer Privacy 2016</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <div class="content-header">
+                    <div class="content-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"/>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="10,9 9,9 8,9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h2 id="current-standard-title">GRI 2 – General Disclosures</h2>
+                </div>
+
+                <div class="questions-container" id="questions-container">
+                    <!-- Questions will be loaded here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="footer-brand">KrushnAi</span>
+            </div>
+            <div class="footer-copyright">
+                © 2025 KrushnAi. Built for sustainability consultants.
+            </div>
+        </div>
+    </footer>
+
+    <script src="gri-questionnaire-script.js"></script>
+</body>
+</html>

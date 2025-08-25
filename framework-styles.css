@@ -200,9 +200,7 @@
     background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
 }
 
-.brsr-icon {
-    background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
-}
+
 
 /* Custom Checkbox */
 .framework-checkbox {
@@ -249,6 +247,38 @@
 
 .framework-checkbox input[type="checkbox"]:checked + label::after {
     opacity: 1;
+}
+
+/* Unselect Button */
+.unselect-button {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    width: 32px;
+    height: 32px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    color: #EF4444;
+    opacity: 0;
+    transform: scale(0.8);
+    z-index: 10;
+}
+
+.framework-card.selected .unselect-button {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.unselect-button:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.5);
+    transform: scale(1.1);
 }
 
 /* Framework Content */

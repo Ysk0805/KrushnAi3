@@ -1,0 +1,58 @@
+Project Overview-
+Hey, I want to build an AI tool for Sustainability/ESG Reporting. In this tool, we will provide the data (quantitative and qualitative with respect to ESG frameworks like GRI, SASB, TCFD and BRSR). We will get this data from the client and the AI tool will generate a comprehensive, detailed and long report with a human touch. The client will have an option to select which type of reporting they want to do: Integrated Report (IR), ESG/Sustainability Report, Business Responsibility and Sustainability Report (BRSR).
+Phase 1: Define the Scope and Features
+Purpose of the Tool
+•	Automate the creation of ESG/Sustainability reports using AI
+•	Allows clients to select which type of reporting they want to do: Integrated Report (IR), ESG/Sustainability Report, Business Responsibility and Sustainability Report (BRSR)
+•	Align output with frameworks like GRI, SASB, TCFD, BRSR
+•	Input: Client-provided ESG data (quantitative + qualitative)
+•	Output: Human-like, comprehensive ESG report (PDF/Word/HTML)
+•	Review and edit: Option to edit generated content with suggestions
+
+Phase 2: Skills
+1. Frontend (User Interface) – So clients can interact
+•	HTML: Structure the webpage
+•	CSS: Styling the page
+•	JavaScript / React: Make the app interactive (e.g., data forms, buttons)
+2. Backend (Logic + AI Generation)
+•	Python (highly recommended for AI + data)
+o	Use Flask or FastAPI to build a basic backend
+o	Integrate with OpenAI’s GPT-4 API for natural language generation
+•	Use Python to:
+o	Process the data
+o	Map inputs to ESG framework requirements
+o	Call GPT API to generate content section by section
+3. AI Integration
+•	Use OpenAI API (GPT-4)
+•	Prompt engineering to guide the AI:
+o	“Write a GRI-compliant disclosure on energy consumption using this data...”
+o	Train it to follow tones, structures, templates
+4. Data Handling
+•	Accept Excel/CSV uploads
+•	Parse and preprocess client data for use in generation
+5. Document Generation
+•	Convert AI output to PDF or DOCX
+o	Use libraries like python-docx or reportlab
+
+Key Features:
+1.	Milestone 1(Focus on this first)-
+Instructions for UI- Platform: Web app (responsive design)
+
+Layout Specifications:
+
+Top Navigation Bar: Clean and organized, inspired by Superlist. Name of the tool- KrushnAi
+Hero Banner:
+Text: "Automates Your ESG Reporting" in white, followed by "Transform complex ESG data into comprehensive reports across all major frameworks. Built for consultants who demand precision and efficiency."
+Buttons: "Let's report" and "How to use the tool" (styled prominently).
+Content Section:
+Four cards arranged in a grid layout, each with a title and description:
+Card 1: Multi-Framework - Support for all major ESG reporting standards and frameworks.
+Card 2: AI-Powered - Intelligent data processing and automated report generation.
+Card 3: B2B2B Ready - Purpose-built for consulting firms and their clients.
+Card 4: Fast Delivery - Generate comprehensive reports in minutes, not weeks.
+Color Scheme: Light mode with lighter green-bluish accents and a neon vibe.
+Design Style:
+
+Minimal or semi-rich techy feel, futuristic, clean, energetic, and simple to understand, with smooth interactions and a vibrant color palette, inspired by Raycast and Spline.
+
+When I click on "Let's report", I want to open a modal which will say "Type of report" which will have dropdown options of "Integrated Report(IR)", "ESG/Sustainability Report" and “Business Responsibility and Sustainability Report (BRSR)”. And whenever I choose anyone of the options, it should redirect me to choose the frameworks.
