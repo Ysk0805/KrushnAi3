@@ -397,7 +397,8 @@ const griStandardsData = {
                     'agriculture-economic-inclusion': 'Economic inclusion',
                     'agriculture-supply-chain': 'Supply chain traceability'
                 }
-            }
+            },
+
         }
     }
 };
@@ -3116,7 +3117,9 @@ function updateSectorIndicator(selectedSector) {
             'oil-gas': 'Oil and Gas Sector',
             'mining': 'Mining Sector',
             'coal': 'Coal Sector',
-            'agriculture': 'Agriculture, Aquaculture and Fishing Sector'
+            'agriculture': 'Agriculture, Aquaculture and Fishing Sector',
+            'sasb-consumer-goods': 'SASB Consumer Goods - Apparel, Accessories & Footwear',
+            'sasb-general': 'SASB Standards'
         };
         
         const displayName = sectorDisplayNames[selectedSector] || selectedSector;
@@ -3140,6 +3143,14 @@ function updateSectorIndicator(selectedSector) {
             sectorIndicator.style.background = '#f0fdf4';
             sectorIndicator.style.borderColor = '#10b981';
             sectorIndicator.style.color = '#047857';
+        } else if (selectedSector === 'sasb-consumer-goods') {
+            sectorIndicator.style.background = '#fef3e2';
+            sectorIndicator.style.borderColor = '#f97316';
+            sectorIndicator.style.color = '#c2410c';
+        } else if (selectedSector === 'sasb-general') {
+            sectorIndicator.style.background = '#fef3e2';
+            sectorIndicator.style.borderColor = '#f97316';
+            sectorIndicator.style.color = '#c2410c';
         }
     } else if (sectorIndicator) {
         sectorIndicator.style.display = 'none';
@@ -3158,9 +3169,9 @@ function generateGRIHTML() {
     updateSectorIndicator(selectedGriSector);
     
     Object.entries(griStandardsData).forEach(([categoryId, categoryData]) => {
-        // Skip sector disclosures if not oil-gas, mining, coal, or agriculture sector
-        if (categoryId === 'gri-sector' && selectedGriSector !== 'oil-gas' && selectedGriSector !== 'mining' && selectedGriSector !== 'coal' && selectedGriSector !== 'agriculture') {
-            console.log('Skipping sector disclosures - not oil-gas, mining, coal, or agriculture sector');
+        // Skip sector disclosures if not oil-gas, mining, coal, agriculture, or SASB sectors
+        if (categoryId === 'gri-sector' && selectedGriSector !== 'oil-gas' && selectedGriSector !== 'mining' && selectedGriSector !== 'coal' && selectedGriSector !== 'agriculture' && !selectedGriSector.startsWith('sasb-')) {
+            console.log('Skipping sector disclosures - not oil-gas, mining, coal, agriculture, or SASB sectors');
             return;
         }
         html += `
@@ -3196,6 +3207,14 @@ function generateGRIHTML() {
                 }
                 // Skip agriculture sector if other sectors are selected
                 if (standardId === 'gri-agriculture-sector' && selectedGriSector !== 'agriculture') {
+                    return;
+                }
+                // Skip SASB consumer goods sector if other sectors are selected
+                if (standardId === 'sasb-consumer-goods' && selectedGriSector !== 'sasb-consumer-goods') {
+                    return;
+                }
+                // Skip SASB sectors if general SASB is selected
+                if (standardId.startsWith('sasb-') && selectedGriSector === 'sasb-general') {
                     return;
                 }
                 html += `
@@ -3953,6 +3972,13 @@ function initializeApp() {
             'brsr': 'Business Responsibility and Sustainability Report'
         };
         reportTypeDisplay.textContent = `${displayNames[reportType] || reportType} - Data Collection`;
+    }
+    
+    // Auto-select SASB Consumer Goods sector if SASB framework is selected
+    const selectedFrameworks = JSON.parse(localStorage.getItem('selectedFrameworks') || '[]');
+    if (selectedFrameworks.includes('sasb')) {
+        localStorage.setItem('selectedGriSector', 'sasb-consumer-goods');
+        console.log('Auto-selected SASB Consumer Goods sector');
     }
 }
 
@@ -8767,6 +8793,467 @@ const griTopicDisclosures = {
         {
             id: 'agriculture-supply-6',
             question: 'Describe improvement projects to get suppliers certified to internationally recognized standards that trace the path of products through the supply chain to ensure that all sourced volume is certified.',
+            type: 'text',
+            answer: ''
+        }
+    ],
+
+    // SASB Consumer Goods - Apparel, Accessories & Footwear Sector Questions
+    'sasb-chemical-management': [
+        {
+            id: 'sasb-cg-aa-250a.1-1',
+            question: 'What formal chemical management programs or policies do you have in place?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.1-2',
+            question: 'How do you assess and prioritize chemicals of concern in your products?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.1-3',
+            question: 'What processes do you use to identify, evaluate, and restrict harmful chemicals?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.1-4',
+            question: 'Do you maintain a Manufacturing Restricted Substances List (MRSL) or similar?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.1-5',
+            question: 'How do you ensure supplier compliance with chemical restrictions?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.2-1',
+            question: 'What percentage of your products undergo chemical testing for restricted substances?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.2-2',
+            question: 'How frequently do you test products for compliance with chemical restrictions?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.2-3',
+            question: 'What third-party certifications or standards do you follow (e.g., OEKO-TEX, GREENGUARD)?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.2-4',
+            question: 'How do you verify that suppliers meet your chemical management requirements?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-250a.2-5',
+            question: 'What actions do you take when non-compliance is identified?',
+            type: 'text',
+            answer: ''
+        }
+    ],
+
+    'sasb-environmental-supply-chain': [
+        {
+            id: 'sasb-cg-aa-430a.1-1',
+            question: 'How do you assess environmental impacts across your supply chain (water, energy, waste, emissions)?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.1-2',
+            question: 'What environmental standards or requirements do you impose on suppliers?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.1-3',
+            question: 'Do you conduct environmental audits of supplier facilities?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.1-4',
+            question: 'How do you prioritize suppliers for environmental improvement initiatives?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.1-5',
+            question: 'What environmental management systems do you require from key suppliers?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.2-1',
+            question: 'What percentage of your suppliers have been assessed for environmental impacts?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.2-2',
+            question: 'How many supplier facilities have achieved environmental certifications (ISO 14001, etc.)?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.2-3',
+            question: 'What percentage of your supply chain has been audited for environmental compliance in the past year?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.2-4',
+            question: 'How do you measure and track environmental improvements among suppliers?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.2-5',
+            question: 'What corrective action plans have been implemented for environmental non-compliance?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.3-1',
+            question: 'What are the most significant environmental risks you have identified in your supply chain?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.3-2',
+            question: 'How do you assess and rank environmental risks by geography, supplier type, or production process?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.3-3',
+            question: 'What criteria do you use to prioritize suppliers for environmental improvement programs?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.3-4',
+            question: 'How do you integrate environmental considerations into supplier selection and evaluation?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430a.3-5',
+            question: 'What long-term environmental goals have you set for your supply chain?',
+            type: 'text',
+            answer: ''
+        }
+    ],
+
+    'sasb-labor-conditions': [
+        {
+            id: 'sasb-cg-aa-430b.1-1',
+            question: 'What labor standards and codes of conduct do you maintain for suppliers?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.1-2',
+            question: 'How do you monitor compliance with labor standards across your supply chain?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.1-3',
+            question: 'What is the frequency and scope of labor audits conducted at supplier facilities?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.1-4',
+            question: 'How do you address issues related to working hours, wages, and working conditions?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.1-5',
+            question: 'What grievance mechanisms are available to workers in your supply chain?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.2-1',
+            question: 'How many supplier facilities were audited for labor conditions in the reporting period?',
+            type: 'table',
+            tableHeaders: ['Reporting Period', 'Number of Facilities Audited', 'Total Supplier Facilities', 'Percentage Audited'],
+            tableRows: [
+                ['Current Year', '', '', ''],
+                ['Previous Year', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-430b.2-2',
+            question: 'What percentage of audited facilities had non-conformances related to labor conditions?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.2-3',
+            question: 'What are the most common types of labor violations identified?',
+            type: 'table',
+            tableHeaders: ['Type of Violation', 'Number of Incidents', 'Percentage of Total Violations', 'Severity Level'],
+            tableRows: [
+                ['Working Hours Violations', '', '', ''],
+                ['Wage and Compensation Issues', '', '', ''],
+                ['Health and Safety Violations', '', '', ''],
+                ['Freedom of Association Issues', '', '', ''],
+                ['Other', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-430b.2-4',
+            question: 'How many corrective action plans were issued and what was the completion rate?',
+            type: 'table',
+            tableHeaders: ['Reporting Period', 'CAPs Issued', 'CAPs Completed', 'Completion Rate (%)', 'Average Days to Complete'],
+            tableRows: [
+                ['Current Year', '', '', '', ''],
+                ['Previous Year', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-430b.2-5',
+            question: 'Have you terminated relationships with suppliers due to persistent labor violations?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.3-1',
+            question: 'What constitutes a "priority" non-conformance in your labor monitoring system?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.3-2',
+            question: 'What is your priority non-conformance rate for labor conditions (percentage of audits)?',
+            type: 'table',
+            tableHeaders: ['Reporting Period', 'Total Audits Conducted', 'Priority Non-Conformances', 'Priority Non-Conformance Rate (%)'],
+            tableRows: [
+                ['Current Year', '', '', ''],
+                ['Previous Year', '', '', ''],
+                ['Two Years Ago', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-430b.3-3',
+            question: 'How has this rate changed over time and what factors contributed to changes?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.3-4',
+            question: 'What specific actions have you taken to reduce priority non-conformances?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-430b.3-5',
+            question: 'How do you ensure sustained improvement in labor conditions among suppliers?',
+            type: 'text',
+            answer: ''
+        }
+    ],
+
+    'sasb-raw-materials': [
+        {
+            id: 'sasb-cg-aa-440a.1-1',
+            question: 'What are your priority raw materials and how do you define them?',
+            type: 'table',
+            tableHeaders: ['Priority Raw Material', 'Definition/Criteria', 'Annual Volume/Spend', 'Key Suppliers', 'Geographic Regions'],
+            tableRows: [
+                ['Cotton', '', '', '', ''],
+                ['Polyester', '', '', '', ''],
+                ['Leather', '', '', '', ''],
+                ['Other (specify)', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-440a.1-2',
+            question: 'How do you assess environmental and social risks in the sourcing of these materials?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-440a.1-3',
+            question: 'What specific risks have you identified (deforestation, water scarcity, labor issues, etc.)?',
+            type: 'table',
+            tableHeaders: ['Risk Category', 'Specific Risk', 'Raw Materials Affected', 'Geographic Regions', 'Mitigation Strategy'],
+            tableRows: [
+                ['Environmental', 'Water scarcity', '', '', ''],
+                ['Environmental', 'Deforestation', '', '', ''],
+                ['Social', 'Child labor', '', '', ''],
+                ['Social', 'Worker safety', '', '', ''],
+                ['Other', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-440a.1-4',
+            question: 'What due diligence processes do you have for raw material suppliers?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-440a.1-5',
+            question: 'How do you trace materials back to their origin or source?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-440a.2-1',
+            question: 'What percentage of your priority raw materials are certified to third-party environmental and/or social standards?',
+            type: 'table',
+            tableHeaders: ['Priority Raw Material', 'Total Volume/Spend', 'Certified Volume/Spend', 'Percentage Certified (%)', 'Certification Standard(s)'],
+            tableRows: [
+                ['Cotton', '', '', '', ''],
+                ['Polyester', '', '', '', ''],
+                ['Leather', '', '', '', ''],
+                ['Other (specify)', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-440a.2-2',
+            question: 'Which specific certifications do you recognize or require (e.g., Better Cotton Initiative, Forest Stewardship Council, Global Organic Textile Standard)?',
+            type: 'table',
+            tableHeaders: ['Certification/Standard', 'Raw Materials Covered', 'Recognized/Required', 'Current Adoption Rate (%)', 'Target Adoption Rate (%)'],
+            tableRows: [
+                ['Better Cotton Initiative (BCI)', '', '', '', ''],
+                ['Global Organic Textile Standard (GOTS)', '', '', '', ''],
+                ['Forest Stewardship Council (FSC)', '', '', '', ''],
+                ['Cradle to Cradle Certified', '', '', '', ''],
+                ['OEKO-TEX Standards', '', '', '', ''],
+                ['Other (specify)', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-440a.2-3',
+            question: 'How do you verify and track certified materials throughout your supply chain?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-440a.2-4',
+            question: 'What are your targets for increasing the use of certified sustainable materials?',
+            type: 'table',
+            tableHeaders: ['Raw Material', 'Current Certified %', '2025 Target %', '2030 Target %', 'Key Initiatives'],
+            tableRows: [
+                ['Cotton', '', '', '', ''],
+                ['Polyester', '', '', '', ''],
+                ['Leather', '', '', '', ''],
+                ['Other (specify)', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-440a.2-5',
+            question: 'How do you work with suppliers to increase adoption of third-party standards?',
+            type: 'text',
+            answer: ''
+        }
+    ],
+
+    'sasb-activity-metrics': [
+        {
+            id: 'sasb-cg-aa-000.a-1',
+            question: 'Tier 1 Supplier Facilities: How many facilities directly supply finished goods to your company?',
+            type: 'table',
+            tableHeaders: ['Reporting Period', 'Total Tier 1 Facilities', 'Manufacturing Facilities', 'Distribution Centers', 'Other Facilities'],
+            tableRows: [
+                ['Current Year', '', '', '', ''],
+                ['Previous Year', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-000.a-2',
+            question: 'Beyond Tier 1 Supplier Facilities: How many facilities are in your extended supply chain (Tier 2, 3, etc.)?',
+            type: 'table',
+            tableHeaders: ['Reporting Period', 'Tier 2 Facilities', 'Tier 3 Facilities', 'Beyond Tier 3', 'Total Beyond Tier 1'],
+            tableRows: [
+                ['Current Year', '', '', '', ''],
+                ['Previous Year', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-000.a-3',
+            question: 'How do you define and categorize different supplier tiers?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-000.a-4',
+            question: 'What percentage of your total procurement spend comes from each tier?',
+            type: 'table',
+            tableHeaders: ['Supplier Tier', 'Procurement Spend ($)', 'Percentage of Total Spend (%)', 'Number of Suppliers'],
+            tableRows: [
+                ['Tier 1', '', '', ''],
+                ['Tier 2', '', '', ''],
+                ['Tier 3+', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-000.a-5',
+            question: 'How has your supplier network changed in size over the reporting period?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-000.b-1',
+            question: 'Total Product Units Sold: What is the total number of individual product units sold during the reporting period?',
+            type: 'table',
+            tableHeaders: ['Product Category', 'Units Sold (Current Year)', 'Units Sold (Previous Year)', 'Change (%)', 'Unit Definition'],
+            tableRows: [
+                ['Apparel', '', '', '', ''],
+                ['Accessories', '', '', '', ''],
+                ['Footwear', '', '', '', ''],
+                ['Total', '', '', '', '']
+            ],
+            answer: []
+        },
+        {
+            id: 'sasb-cg-aa-000.b-2',
+            question: 'How do you define and count product units (per item, per SKU, etc.)?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-000.b-3',
+            question: 'What product categories are included in this count?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-000.b-4',
+            question: 'How has your sales volume changed compared to previous reporting periods?',
+            type: 'text',
+            answer: ''
+        },
+        {
+            id: 'sasb-cg-aa-000.b-5',
+            question: 'What factors contributed to changes in sales volume?',
             type: 'text',
             answer: ''
         }

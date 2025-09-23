@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrushnAi - Additional Questions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="additional-questions-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h2>KrushnAi</h2>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="nav-link">Sign in</a>
+                <button class="btn-primary" onclick="goBackToDataUpload()">Back to Data Upload</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="questionnaire-container">
+            <!-- Header -->
+            <div class="content-header">
+                <h1>Additional Questions</h1>
+                <p>Add and answer your own custom questions to complement your framework-based reporting</p>
+            </div>
+
+            <!-- Questions Container -->
+            <div class="questions-container">
+                <div id="custom-questions-list" class="custom-questions-list">
+                    <!-- Custom questions will be populated here -->
+                </div>
+
+                <!-- Add Question Section -->
+                <div class="add-question-section">
+                    <button class="btn-add-question" onclick="showAddQuestionForm()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Add New Question
+                    </button>
+                </div>
+
+                <!-- Add Question Form (Hidden by default) -->
+                <div id="add-question-form" class="add-question-form" style="display: none;">
+                    <div class="form-header">
+                        <h3>Add New Question</h3>
+                        <button class="close-form-btn" onclick="hideAddQuestionForm()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="form-content">
+                        <div class="form-group">
+                            <label for="question-text">Question Text</label>
+                            <textarea id="question-text" placeholder="Enter your question here..." rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="question-category">Category (Optional)</label>
+                            <select id="question-category">
+                                <option value="">Select a category</option>
+                                <option value="Environmental">Environmental</option>
+                                <option value="Social">Social</option>
+                                <option value="Governance">Governance</option>
+                                <option value="Financial">Financial</option>
+                                <option value="Risk Management">Risk Management</option>
+                                <option value="Strategy">Strategy</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <!-- Answer input directly in the form -->
+                        <div class="form-group">
+                            <label for="question-answer">Answer</label>
+                            <textarea id="question-answer" placeholder="Enter your answer here..." rows="4"></textarea>
+                        </div>
+                        <!-- Inline table option for the form answer -->
+                        <div class="table-options" style="margin-bottom: 0.5rem;">
+                            <button type="button" class="btn-add-table" onclick="toggleFormTable()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 3h18v18H3zM21 9H3M21 15H3M9 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Add Table to Answer
+                            </button>
+                        </div>
+                        <div id="form-table-editor-container"></div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel" onclick="hideAddQuestionForm()">Cancel</button>
+                            <button type="button" class="btn-save" onclick="saveCustomQuestion()">Save Question</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save All Button -->
+                <div class="save-section">
+                    <button class="btn-save-all" onclick="saveAllQuestions()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="7,3 7,8 15,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Save All Questions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">© 2025 KrushnAi. Built for sustainability consultants.</div>
+        </div>
+    </footer>
+
+    <script src="additional-questions-script.js"></script>
+</body>
+</html>

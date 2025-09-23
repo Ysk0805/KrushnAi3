@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrushnAi - SDGs Questionnaire</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="sdgs-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon green"></div>
+                <h2>KrushnAi</h2>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="nav-link">Sign in</a>
+                <button class="btn-primary" onclick="goBackToDataUpload()">Back to Selection</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="questionnaire-container">
+        <div class="main-content">
+            <div class="questionnaire-header green">
+                <h1>Sustainable Development Goals (SDGs) Principles</h1>
+                <p>Navigate goals → targets → answer questions. Use Add Question and Save to persist.</p>
+            </div>
+
+            <div class="questionnaire-layout">
+                <div class="questionnaire-sidebar">
+                    <div class="sidebar-header green">
+                        <h3>SDGs Goals</h3>
+                    </div>
+                    <div id="sdgs-sections" class="sasb-sections"></div>
+                </div>
+
+                <div class="questionnaire-content">
+                    <div class="content-header green-grad">
+                        <h2 id="content-title">Select a goal to begin</h2>
+                        <p id="content-description">Left panel: goals and targets. Right panel: questions and tables.</p>
+                    </div>
+                    <div id="questions-container" class="questions-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">© 2025 KrushnAi. Built for sustainability consultants.</div>
+        </div>
+    </footer>
+
+    <script src="sdgs-script.js"></script>
+</body>
+</html>

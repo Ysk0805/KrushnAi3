@@ -79,6 +79,19 @@
             </div>
 
 
+            <!-- Upload Supporting PDFs -->
+            <div class="guidelines-section" style="margin-top: 2rem;">
+                <h2 class="section-title">Upload Supporting PDFs</h2>
+                <p style="color:#6B7280; margin-bottom: 1rem;">Attach up to 5 PDF files (max 10MB each). These will be referenced alongside your selected frameworks.</p>
+                <div class="pdf-upload-row" style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                    <input id="pdf-file-input" type="file" accept="application/pdf" multiple style="display:none">
+                    <button id="pdf-file-button" class="btn-join" type="button" style="padding:0.75rem 1.25rem;">Select PDFs</button>
+                    <span id="pdf-upload-hint" style="color:#6B7280; font-size:0.9rem;">0/5 selected</span>
+                </div>
+                <div id="pdf-list" class="selected-frameworks-grid" style="margin-top:1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));"></div>
+            </div>
+
+
 
             <!-- Data Guidelines -->
             <div class="guidelines-section">
@@ -556,6 +569,6 @@
         </div>
     </footer>
 
-    <script src="data-upload-script.js"></script>
+    <script src="data-upload-script.js?v=2025-08-28-1"></script>
 </body>
 </html>

@@ -2,6 +2,11 @@
 const selectedFrameworksDisplay = document.getElementById('selected-frameworks-display');
 const selectedReportTypeElement = document.getElementById('selected-report-type');
 const backButton = document.getElementById('back-to-frameworks');
+// PDF Upload elements
+const pdfInput = document.getElementById('pdf-file-input');
+const pdfButton = document.getElementById('pdf-file-button');
+const pdfList = document.getElementById('pdf-list');
+const pdfUploadHint = document.getElementById('pdf-upload-hint');
 
 // GRI Modal Elements
 const griSectorModal = document.getElementById('gri-sector-modal');
@@ -57,16 +62,55 @@ const frameworkConfigs = {
               </svg>`,
         gradient: 'linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%)'
     },
-    'tcfd': {
-        name: 'TCFD',
-        description: 'Task Force on Climate-related Financial Disclosures',
+    'ifrs-s2': {
+        name: 'IFRS S2',
+        description: 'International Financial Reporting Standards for climate-related disclosures',
         icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 15V9C3 6.79086 4.79086 5 7 5H17C19.2091 5 21 6.79086 21 9V15C21 17.2091 19.2091 19 17 19H7C4.79086 19 3 17.2091 3 15Z" stroke="currentColor" stroke-width="2" fill="none"/>
-                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="18" cy="6" r="3" fill="currentColor"/>
+                <text x="18" y="9" text-anchor="middle" font-size="6" fill="white">2</text>
               </svg>`,
-        gradient: 'linear-gradient(135deg, #667EEA 0%, #764BA2 100%)'
+        gradient: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)'
     },
+    'tcfd': {
+        name: 'Task Force on Climate-related Financial Disclosures (TCFD)',
+        description: 'TCFD recommendations for climate-related financial disclosure',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>`,
+        gradient: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)'
+    },
+    'ungc': {
+        name: 'UN Global Compact Principles (UNGC)',
+        description: 'Ten principles on human rights, labour, environment, anti-corruption',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.6 5.6L7 7M17 17L18.4 18.4M5.6 18.4L7 17M17 7L18.4 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>`,
+        gradient: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)'
+    },
+    'sdgs': {
+        name: 'Sustainable Development Goals (SDGs) Principles',
+        description: '17 UN goals for global sustainable development and impact measurement',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+              </svg>`,
+        gradient: 'linear-gradient(135deg, #10B981 0%, #059669 100%)'
+    },
+    'ifrs-s1': {
+        name: 'IFRS S1',
+        description: 'International Financial Reporting Standards for sustainability-related financial disclosures',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="18" cy="6" r="3" fill="currentColor"/>
+              </svg>`,
+        gradient: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)'
+    }
 
 };
 
@@ -74,6 +118,7 @@ const frameworkConfigs = {
 function initializePage() {
     loadSelectedData();
     displaySelectedFrameworks();
+    initPdfUpload();
 }
 
 // Load selected data from localStorage
@@ -90,15 +135,22 @@ function loadSelectedData() {
     if (savedFrameworks) {
         try {
             selectedFrameworks = JSON.parse(savedFrameworks);
+            // If TCFD report, restrict to allowed set
+            if (selectedReportType === 'tcfd') {
+                const allowed = new Set(['tcfd','ifrs-s1','ifrs-s2']);
+                selectedFrameworks = selectedFrameworks.filter(fw => allowed.has(fw));
+            }
         } catch (error) {
             console.log('Could not load selected frameworks:', error);
             selectedFrameworks = [];
         }
     } else {
-        // If no frameworks found, provide default for testing
-        console.log('No frameworks found in localStorage, using defaults');
-        selectedFrameworks = ['gri', 'sasb', 'tcfd'];
-        // Save these defaults for consistency
+        // Provide sensible defaults based on report type (for safety)
+        if (selectedReportType === 'tcfd') {
+            selectedFrameworks = ['tcfd', 'ifrs-s1', 'ifrs-s2'];
+        } else {
+            selectedFrameworks = ['gri', 'sasb', 'ifrs-s1'];
+        }
         localStorage.setItem('selectedFrameworks', JSON.stringify(selectedFrameworks));
     }
 }
@@ -109,18 +161,26 @@ function displaySelectedFrameworks() {
     
     selectedFrameworksDisplay.innerHTML = '';
     
-    if (selectedFrameworks.length === 0) {
+    // If TCFD report, restrict view to allowed frameworks only
+    let frameworksToShow = selectedFrameworks;
+    const rt = localStorage.getItem('selectedReportType');
+    if (rt === 'tcfd') {
+        const allowed = new Set(['tcfd','ifrs-s1','ifrs-s2']);
+        frameworksToShow = selectedFrameworks.filter(fw => allowed.has(fw));
+    }
+    
+    if (frameworksToShow.length === 0) {
         selectedFrameworksDisplay.innerHTML = '<p style="color: #6B7280; text-align: center;">No frameworks selected</p>';
         return;
     }
     
-    selectedFrameworks.forEach(frameworkKey => {
+    frameworksToShow.forEach(frameworkKey => {
         const config = frameworkConfigs[frameworkKey];
         if (!config) return;
         
         const frameworkCard = document.createElement('div');
         frameworkCard.className = 'selected-framework-card';
-        frameworkCard.style.cursor = (frameworkKey === 'gri' || frameworkKey === 'sasb') ? 'pointer' : 'default';
+        frameworkCard.style.cursor = (frameworkKey === 'gri' || frameworkKey === 'sasb' || frameworkKey === 'ungc' || frameworkKey === 'sdgs' || frameworkKey === 'ifrs-s1' || frameworkKey === 'ifrs-s2' || frameworkKey === 'tcfd') ? 'pointer' : 'default';
         frameworkCard.innerHTML = `
             <div class="selected-framework-icon" style="background: ${config.gradient}">
                 ${config.icon}
@@ -142,10 +202,120 @@ function displaySelectedFrameworks() {
                 openSasbCategoryModal();
             });
             frameworkCard.title = 'Click to select SASB industry category';
+        } else if (frameworkKey === 'ungc') {
+            frameworkCard.addEventListener('click', () => {
+                window.location.href = 'ungc-questionnaire.html';
+            });
+            frameworkCard.title = 'Click to open UNGC questionnaire';
+        } else if (frameworkKey === 'sdgs') {
+            frameworkCard.addEventListener('click', () => {
+                window.location.href = 'sdgs-questionnaire.html';
+            });
+            frameworkCard.title = 'Click to open SDGs questionnaire';
+        } else if (frameworkKey === 'ifrs-s1') {
+            frameworkCard.addEventListener('click', () => {
+                window.location.href = 'ifrs-s1-questionnaire.html';
+            });
+            frameworkCard.title = 'Click to open IFRS S1 questionnaire';
+        } else if (frameworkKey === 'ifrs-s2') {
+            frameworkCard.addEventListener('click', () => {
+                window.location.href = 'ifrs-s2-questionnaire.html';
+            });
+            frameworkCard.title = 'Click to open IFRS S2 questionnaire';
+        } else if (frameworkKey === 'tcfd') {
+            frameworkCard.addEventListener('click', () => {
+                window.location.href = 'tcfd-questionnaire.html';
+            });
+            frameworkCard.title = 'Click to open TCFD questionnaire';
         }
         
         selectedFrameworksDisplay.appendChild(frameworkCard);
     });
+    
+    // Add Additional Questions tab
+    addAdditionalQuestionsTab();
+}
+
+// ================= PDF Upload =================
+function initPdfUpload() {
+    if (!pdfInput || !pdfButton || !pdfList || !pdfUploadHint) return;
+    // restore from localStorage (names only)
+    const saved = JSON.parse(localStorage.getItem('supportingPdfs') || '[]');
+    renderPdfList(saved);
+    pdfUploadHint.textContent = `${saved.length}/5 selected`;
+
+    pdfButton.addEventListener('click', () => pdfInput.click());
+    pdfInput.addEventListener('change', () => {
+        const files = Array.from(pdfInput.files || []);
+        let current = JSON.parse(localStorage.getItem('supportingPdfs') || '[]');
+        for (const f of files) {
+            if (current.length >= 5) break;
+            if (f.type !== 'application/pdf') continue;
+            if (f.size > 10 * 1024 * 1024) continue; // 10MB limit
+            current.push({ name: f.name, size: f.size, lastModified: f.lastModified });
+        }
+        localStorage.setItem('supportingPdfs', JSON.stringify(current));
+        renderPdfList(current);
+        pdfUploadHint.textContent = `${current.length}/5 selected`;
+        pdfInput.value = '';
+    });
+}
+
+function renderPdfList(items) {
+    pdfList.innerHTML = '';
+    items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'selected-framework-card';
+        card.innerHTML = `
+            <div class="selected-framework-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M14 2v6h6" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="selected-framework-info">
+                <h4 title="${item.name}">${item.name}</h4>
+                <p>${(item.size/1024/1024).toFixed(2)} MB</p>
+                <div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
+                    <button class="btn-join" style="padding:0.35rem 0.75rem;" onclick="removePdf(${idx})">Remove</button>
+                </div>
+            </div>`;
+        pdfList.appendChild(card);
+    });
+}
+
+window.removePdf = function(idx){
+    const items = JSON.parse(localStorage.getItem('supportingPdfs') || '[]');
+    items.splice(idx,1);
+    localStorage.setItem('supportingPdfs', JSON.stringify(items));
+    renderPdfList(items);
+    if (pdfUploadHint) pdfUploadHint.textContent = `${items.length}/5 selected`;
+}
+
+// Function to add Additional Questions tab
+function addAdditionalQuestionsTab() {
+    const additionalQuestionsCard = document.createElement('div');
+    additionalQuestionsCard.className = 'selected-framework-card additional-questions-card';
+    additionalQuestionsCard.style.cursor = 'pointer';
+    additionalQuestionsCard.innerHTML = `
+        <div class="selected-framework-icon" style="background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="selected-framework-info">
+            <h4>Additional Questions</h4>
+            <p>Add and answer your own custom questions for comprehensive reporting</p>
+        </div>
+    `;
+    
+    additionalQuestionsCard.title = 'Click to open Additional Questions';
+    additionalQuestionsCard.addEventListener('click', () => {
+        window.location.href = 'additional-questions.html';
+    });
+    
+    selectedFrameworksDisplay.appendChild(additionalQuestionsCard);
 }
 
 // Helper function to get display name for report type
@@ -267,6 +437,7 @@ const sasbIndustriesData = {
     'transportation': [
         'Air Freight & Logistics',
         'Airlines',
+        'Automobiles',
         'Auto Parts',
         'Car Rental & Leasing',
         'Cruise Lines',
@@ -695,7 +866,413 @@ confirmSasbIndustrySelection.addEventListener('click', () => {
         };
         
         const categoryName = categoryDisplayNames[selectedSasbCategory] || selectedSasbCategory;
+        
+        // Show confirmation
         alert(`SASB Selection Complete!\n\nCategory: ${categoryName}\nIndustry: ${selectedSasbIndustry.industryName}\n\nYour SASB standards have been configured.`);
+        
+        // Navigate to appropriate SASB questionnaire based on industry
+        if (selectedSasbCategory === 'consumer-goods') {
+            let questionnaireUrl = 'sasb-questionnaire.html'; // Default to Apparel
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Apparel, Accessories & Footwear':
+                        questionnaireUrl = 'sasb-questionnaire.html';
+                        break;
+                    case 'Appliance Manufacturing':
+                        questionnaireUrl = 'sasb-appliance-manufacturing-questionnaire.html';
+                        break;
+                    case 'Building Products & Furnishings':
+                        questionnaireUrl = 'sasb-building-products-furnishings-questionnaire.html';
+                        break;
+                    case 'E-Commerce':
+                        questionnaireUrl = 'sasb-ecommerce-questionnaire.html';
+                        break;
+                    case 'Household & Personal Products':
+                        questionnaireUrl = 'sasb-household-personal-products-questionnaire.html';
+                        break;
+                    case 'Multiline and Specialty Retailers & Distributors':
+                        questionnaireUrl = 'sasb-multiline-specialty-retailers-questionnaire.html';
+                        break;
+                    case 'Toys & Sporting Goods':
+                        questionnaireUrl = 'sasb-toys-sporting-goods-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'sasb-questionnaire.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'extractives-minerals') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Coal Operations':
+                        questionnaireUrl = 'sasb-coal-operations-questionnaire.html';
+                        break;
+                    case 'Construction Materials':
+                        questionnaireUrl = 'sasb-construction-materials-questionnaire.html';
+                        break;
+                    case 'Iron & Steel Producers':
+                        questionnaireUrl = 'sasb-iron-steel-producers-questionnaire.html';
+                        break;
+                    case 'Metals & Mining':
+                        questionnaireUrl = 'sasb-metals-mining-questionnaire.html';
+                        break;
+                    case 'Oil & Gas – Exploration & Production':
+                        questionnaireUrl = 'sasb-oil-gas-exploration-production-questionnaire.html';
+                        break;
+                    case 'Oil & Gas – Midstream':
+                        questionnaireUrl = 'sasb-oil-gas-midstream-questionnaire.html';
+                        break;
+                    case 'Oil & Gas – Refining & Marketing':
+                        questionnaireUrl = 'sasb-oil-gas-refining-marketing-questionnaire.html';
+                        break;
+                    case 'Oil & Gas – Services':
+                        questionnaireUrl = 'sasb-oil-gas-services-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'financials') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Asset Management & Custody Activities':
+                        questionnaireUrl = 'sasb-asset-management-custody-questionnaire.html';
+                        break;
+                    case 'Commercial Banks':
+                        questionnaireUrl = 'sasb-commercial-banks-questionnaire.html';
+                        break;
+                    case 'Consumer Finance':
+                        questionnaireUrl = 'sasb-consumer-finance-questionnaire.html';
+                        break;
+                    case 'Insurance':
+                        questionnaireUrl = 'sasb-insurance-questionnaire.html';
+                        break;
+                    case 'Investment Banking & Brokerage':
+                        questionnaireUrl = 'sasb-investment-banking-questionnaire.html';
+                        break;
+                    case 'Mortgage Finance':
+                        questionnaireUrl = 'sasb-mortgage-finance-questionnaire.html';
+                        break;
+                    case 'Security & Commodity Exchanges':
+                        questionnaireUrl = 'sasb-security-exchanges-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'food-beverage') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Agricultural Products':
+                        questionnaireUrl = 'sasb-agricultural-products-questionnaire.html';
+                        break;
+                    case 'Alcoholic Beverages':
+                        questionnaireUrl = 'sasb-alcoholic-beverages-questionnaire.html';
+                        break;
+                    case 'Food Retailers & Distributors':
+                        questionnaireUrl = 'sasb-food-retailers-questionnaire.html';
+                        break;
+                    case 'Meat, Poultry & Dairy':
+                        questionnaireUrl = 'sasb-meat-poultry-questionnaire.html';
+                        break;
+                    case 'Non-Alcoholic Beverages':
+                        questionnaireUrl = 'sasb-non-alcoholic-questionnaire.html';
+                        break;
+                    case 'Processed Foods':
+                        questionnaireUrl = 'sasb-processed-foods-questionnaire.html';
+                        break;
+                    case 'Restaurants':
+                        questionnaireUrl = 'sasb-restaurants-questionnaire.html';
+                        break;
+                    case 'Tobacco':
+                        questionnaireUrl = 'sasb-tobacco-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'health-care') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Biotechnology & Pharmaceuticals':
+                        questionnaireUrl = 'sasb-biotech-pharma-questionnaire.html';
+                        break;
+                    case 'Drug Retailers':
+                        questionnaireUrl = 'sasb-drug-retailers-questionnaire.html';
+                        break;
+                    case 'Health Care Delivery':
+                        questionnaireUrl = 'sasb-health-care-delivery-questionnaire.html';
+                        break;
+                    case 'Health Care Distributors':
+                        questionnaireUrl = 'sasb-health-care-distributors-questionnaire.html';
+                        break;
+                    case 'Managed Care':
+                        questionnaireUrl = 'sasb-managed-care-questionnaire.html';
+                        break;
+                    case 'Medical Equipment & Supplies':
+                        questionnaireUrl = 'sasb-medical-equipment-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'infrastructure') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Electric Utilities & Power Generators':
+                        questionnaireUrl = 'sasb-electric-utilities-questionnaire.html';
+                        break;
+                    case 'Engineering & Construction Services':
+                        questionnaireUrl = 'sasb-engineering-construction-questionnaire.html';
+                        break;
+                    case 'Gas Utilities & Distributors':
+                        questionnaireUrl = 'sasb-gas-utilities-questionnaire.html';
+                        break;
+                    case 'Home Builders':
+                        questionnaireUrl = 'sasb-home-builders-questionnaire.html';
+                        break;
+                    case 'Real Estate Services':
+                        questionnaireUrl = 'sasb-real-estate-services-questionnaire.html';
+                        break;
+                    case 'Real Estate':
+                        questionnaireUrl = 'sasb-real-estate-questionnaire.html';
+                        break;
+                    case 'Waste Management':
+                        questionnaireUrl = 'sasb-waste-management-questionnaire.html';
+                        break;
+                    case 'Water Utilities & Services':
+                        questionnaireUrl = 'sasb-water-utilities-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'renewable-resources') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Biofuels':
+                        questionnaireUrl = 'sasb-biofuels-questionnaire.html';
+                        break;
+                    case 'Forestry Management':
+                        questionnaireUrl = 'sasb-forestry-management-questionnaire.html';
+                        break;
+                    case 'Fuel Cells & Industrial Batteries':
+                        questionnaireUrl = 'sasb-fuel-cells-batteries-questionnaire.html';
+                        break;
+                    case 'Pulp & Paper Products':
+                        questionnaireUrl = 'sasb-pulp-paper-questionnaire.html';
+                        break;
+                    case 'Solar Technology & Project Developers':
+                        questionnaireUrl = 'sasb-solar-technology-questionnaire.html';
+                        break;
+                    case 'Wind Technology & Project Developers':
+                        questionnaireUrl = 'sasb-wind-technology-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'resource-transformation') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Aerospace & Defence':
+                        questionnaireUrl = 'sasb-aerospace-defence-questionnaire.html';
+                        break;
+                    case 'Chemicals':
+                        questionnaireUrl = 'sasb-chemicals-questionnaire.html';
+                        break;
+                    case 'Containers & Packaging':
+                        questionnaireUrl = 'sasb-containers-packaging-questionnaire.html';
+                        break;
+                    case 'Electrical & Electronic Equipment':
+                        questionnaireUrl = 'sasb-electrical-electronic-equipment-questionnaire.html';
+                        break;
+                    case 'Industrial Machinery & Goods':
+                        questionnaireUrl = 'sasb-industrial-machinery-goods-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'services') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Advertising & Marketing':
+                        questionnaireUrl = 'sasb-advertising-marketing-questionnaire.html';
+                        break;
+                    case 'Casinos & Gaming':
+                        questionnaireUrl = 'sasb-casinos-gaming-questionnaire.html';
+                        break;
+                    case 'Education':
+                        questionnaireUrl = 'sasb-education-questionnaire.html';
+                        break;
+                    case 'Hotels & Lodging':
+                        questionnaireUrl = 'sasb-hotels-lodging-questionnaire.html';
+                        break;
+                    case 'Leisure Facilities':
+                        questionnaireUrl = 'sasb-leisure-facilities-questionnaire.html';
+                        break;
+                    case 'Media & Entertainment':
+                        questionnaireUrl = 'sasb-media-entertainment-questionnaire.html';
+                        break;
+                    case 'Professional & Commercial Services':
+                        questionnaireUrl = 'sasb-professional-services-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'technology-communication') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Electronic Manufacturing Services & Original Design Manufacturing':
+                        questionnaireUrl = 'sasb-electronic-manufacturing-questionnaire.html';
+                        break;
+                    case 'Hardware':
+                        questionnaireUrl = 'sasb-hardware-questionnaire.html';
+                        break;
+                    case 'Internet Media & Services':
+                        questionnaireUrl = 'sasb-internet-media-questionnaire.html';
+                        break;
+                    case 'Semiconductors':
+                        questionnaireUrl = 'sasb-semiconductors-questionnaire.html';
+                        break;
+                    case 'Software & IT Services':
+                        questionnaireUrl = 'sasb-software-it-questionnaire.html';
+                        break;
+                    case 'Telecommunication Services':
+                        questionnaireUrl = 'sasb-telecom-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else if (selectedSasbCategory === 'transportation') {
+            let questionnaireUrl = 'data-upload.html'; // Default fallback
+            
+            if (selectedSasbIndustry && selectedSasbIndustry.industryName) {
+                switch (selectedSasbIndustry.industryName) {
+                    case 'Air Freight & Logistics':
+                        questionnaireUrl = 'sasb-air-freight-questionnaire.html';
+                        break;
+                    case 'Airlines':
+                        questionnaireUrl = 'sasb-airlines-questionnaire.html';
+                        break;
+                    case 'Automobiles':
+                        questionnaireUrl = 'sasb-automobiles-questionnaire.html';
+                        break;
+                    case 'Auto Parts':
+                        questionnaireUrl = 'sasb-auto-parts-questionnaire.html';
+                        break;
+                    case 'Car Rental & Leasing':
+                        questionnaireUrl = 'sasb-car-rental-questionnaire.html';
+                        break;
+                    case 'Cruise Lines':
+                        questionnaireUrl = 'sasb-cruise-lines-questionnaire.html';
+                        break;
+                    case 'Marine Transportation':
+                        questionnaireUrl = 'sasb-marine-transport-questionnaire.html';
+                        break;
+                    case 'Rail Transportation':
+                        questionnaireUrl = 'sasb-rail-transport-questionnaire.html';
+                        break;
+                    case 'Road Transportation':
+                        questionnaireUrl = 'sasb-road-transport-questionnaire.html';
+                        break;
+                    default:
+                        questionnaireUrl = 'data-upload.html'; // Default fallback
+                        break;
+                }
+            }
+            
+            // Navigate to the appropriate questionnaire
+            setTimeout(() => {
+                window.location.href = questionnaireUrl;
+            }, 1000);
+        } else {
+            // For other SASB categories, redirect to a general page
+            setTimeout(() => {
+                window.location.href = 'data-upload.html';
+            }, 1000);
+        }
     }
 });
 

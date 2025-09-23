@@ -78,8 +78,13 @@ function proceedToFrameworks() {
         // Store the selected report type for future use
         localStorage.setItem('selectedReportType', selectedReportType);
         
-        // Navigate to framework selection page
-        window.location.href = 'framework-selection.html';
+        // Check if BRSR is selected and redirect directly to BRSR questionnaire
+        if (selectedReportType === 'brsr') {
+            window.location.href = 'brsr-questionnaire.html';
+        } else {
+            // Navigate to framework selection page for other report types
+            window.location.href = 'framework-selection.html';
+        }
     }
 }
 
@@ -88,6 +93,7 @@ function getReportTypeDisplayName(value) {
     const displayNames = {
         'integrated-report': 'Integrated Report',
         'esg-sustainability': 'ESG/Sustainability Report',
+        'tcfd': 'Task Force on Climate-related Financial Disclosures (TCFD)',
         'brsr': 'Business Responsibility and Sustainability Report (BRSR)'
     };
     

@@ -12,13 +12,70 @@ let selectedFrameworks = [];
 // Initialize page
 function initializePage() {
     // Get selected report type from localStorage
-    const reportType = localStorage.getItem('selectedReportType');
-    if (reportType) {
-        const displayName = getReportTypeDisplayName(reportType);
+    const rt = localStorage.getItem('selectedReportType');
+    if (rt) {
+        const displayName = getReportTypeDisplayName(rt);
         selectedReportTypeElement.textContent = displayName.toLowerCase();
     }
     
     updateContinueButton();
+    // If reportType is TCFD, restrict frameworks to TCFD, IFRS S1, IFRS S2
+    const reportType = rt;
+    if (reportType === 'tcfd') {
+        const allowed = new Set(['ifrs-s1','ifrs-s2','tcfd']);
+        document.querySelectorAll('.framework-card').forEach(card => {
+            const type = card.dataset.framework;
+            if (!allowed.has(type)) {
+                card.style.display = 'none';
+            }
+        });
+        // If TCFD framework card doesn't exist yet, create a placeholder tile for selection
+        if (!document.querySelector('[data-framework="tcfd"]')) {
+            const grid = document.querySelector('.framework-grid');
+            const card = document.createElement('div');
+            card.className = 'framework-card';
+            card.dataset.framework = 'tcfd';
+            card.innerHTML = `
+                <div class="framework-card-header">
+                    <div class="framework-icon" style="background: linear-gradient(135deg,#0ea5e9 0%, #2563eb 100%); color:white; display:flex; align-items:center; justify-content:center;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="framework-checkbox">
+                        <input type="checkbox" id="tcfd-checkbox" />
+                        <label for="tcfd-checkbox"></label>
+                    </div>
+                </div>
+                <div class="framework-content">
+                    <h3 class="framework-name">Task Force on Climate-related Financial Disclosures (TCFD)</h3>
+                    <p class="framework-description">TCFD recommendations for climate-related financial disclosure.</p>
+                    <div class="framework-tags">
+                        <span class="framework-tag">Climate</span>
+                        <span class="framework-tag">Disclosure</span>
+                    </div>
+                </div>`;
+            grid.prepend(card);
+            // Basic checkbox binding for the added card
+            const checkbox = card.querySelector('#tcfd-checkbox');
+            if (checkbox) {
+                checkbox.addEventListener('change', (event) => {
+                    if (event.target.checked) {
+                        if (!selectedFrameworks.includes('tcfd')) selectedFrameworks.push('tcfd');
+                        card.classList.add('selected');
+                        addUnselectButton(card, 'tcfd');
+                    } else {
+                        selectedFrameworks = selectedFrameworks.filter(fw => fw !== 'tcfd');
+                        card.classList.remove('selected');
+                        removeUnselectButton(card);
+                    }
+                    updateContinueButton();
+                    updateSelectionCount();
+                });
+            }
+        }
+    }
 }
 
 // Helper function to get display name for report type
@@ -26,6 +83,7 @@ function getReportTypeDisplayName(value) {
     const displayNames = {
         'integrated-report': 'Integrated Report',
         'esg-sustainability': 'ESG/Sustainability Report',
+        'tcfd': 'Task Force on Climate-related Financial Disclosures (TCFD)',
         'brsr': 'Business Responsibility and Sustainability Report (BRSR)'
     };
     
@@ -167,7 +225,11 @@ continueButton.addEventListener('click', () => {
             const frameworkDisplayNames = {
                 'gri': 'GRI Standards',
                 'sasb': 'SASB Standards',
-                'tcfd': 'TCFD'
+                'ungc': 'UN Global Compact Principles (UNGC)',
+                'sdgs': 'Sustainable Development Goals (SDGs) Principles',
+                'ifrs-s1': 'IFRS S1',
+                'ifrs-s2': 'IFRS S2',
+                'tcfd': 'Task Force on Climate-related Financial Disclosures (TCFD)'
             };
             return frameworkDisplayNames[fw] || fw.toUpperCase();
         });

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFRS S2 Questionnaire - KrushnAi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ifrs-s2-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h2>KrushnAi</h2>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-back" onclick="goBackToDataUpload()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to Data Upload
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="questionnaire-container">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>IFRS S2 Sections</h3>
+                    <p>Climate-related Disclosures</p>
+                </div>
+                <div class="sections-container" id="ifrs-s2-sections">
+                    <!-- Sections will be populated by JavaScript -->
+                </div>
+            </aside>
+
+            <!-- Right Content Area -->
+            <section class="content-area">
+                <div class="content-header">
+                    <h2 id="content-title">IFRS S2 - Climate-related Financial Disclosures</h2>
+                    <p id="content-description">Navigate sections → topics → answer questions. Use Add Question and Save to persist.</p>
+                </div>
+                <div class="questions-container" id="questions-container">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">📋</div>
+                        <h3>Select a section to begin</h3>
+                        <p>Left panel: sections & topics. Right panel: questions and tables.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="footer-brand">KrushnAi</span>
+            </div>
+            <div class="footer-copyright">
+                © 2025 KrushnAi. Built for sustainability consultants.
+            </div>
+        </div>
+    </footer>
+
+    <script src="ifrs-s2-script.js"></script>
+</body>
+</html>

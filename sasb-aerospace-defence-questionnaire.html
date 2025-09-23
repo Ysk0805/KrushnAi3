@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASB Aerospace & Defence Questionnaire</title>
+    <link rel="stylesheet" href="sasb-aerospace-defence-styles.css">
+</head>
+<body>
+    <div class="questionnaire-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2>KrushnAi</h2>
+                </div>
+                <div class="nav-menu">
+                    <!-- Navigation menu items can be added here -->
+                </div>
+                <div class="nav-actions">
+                    <a href="#" class="nav-link">Sign in</a>
+                    <button class="btn-primary" onclick="goBackToDataUpload()">Back to Selection</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="questionnaire-header">
+                <h1>SASB Aerospace & Defence Questionnaire</h1>
+                <p>Complete your sustainability assessment for the Aerospace & Defence sector</p>
+            </div>
+
+            <div class="questionnaire-intro">
+                <p>Please provide detailed responses to the following SASB-aligned questions specific to the Aerospace & Defence sector. Your answers will be used to generate a comprehensive sustainability report that meets SASB requirements.</p>
+            </div>
+
+            <!-- Industry Validation Header -->
+            <div class="validation-header" id="validation-header">
+                <!-- Industry validation will be dynamically generated here -->
+            </div>
+
+            <div class="questionnaire-layout">
+                <!-- Left Sidebar - SASB Sections -->
+                <div class="questionnaire-sidebar">
+                    <div class="sidebar-header">
+                        <h3>SASB Standards - Aerospace & Defence</h3>
+                    </div>
+                    <div class="sasb-sections" id="sasb-sections">
+                        <div style="padding: 20px; text-align: center; color: #666;">
+                            <p>Loading SASB sections...</p>
+                            <div style="border: 2px solid #f3f3f3; border-top: 2px solid #FF6B35; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; margin: 10px auto;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content Area -->
+                <div class="questionnaire-content">
+                    <div class="content-header">
+                        <h2 id="content-title">Select a section to begin</h2>
+                        <p id="content-description">Choose a disclosure topic or activity metric from the left sidebar to view and answer questions.</p>
+                    </div>
+                    <div class="questions-container" id="questions-container">
+                        <div class="welcome-message">
+                            <div class="welcome-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>Welcome to the SASB Aerospace & Defence Questionnaire</h3>
+                            <p>This questionnaire covers all SASB disclosure topics and activity metrics for the Aerospace & Defence sector. Click on any section in the left sidebar to begin answering questions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sasb-aerospace-defence-script.js"></script>
+    <script>
+        // Debug script to check if page loads
+        console.log('Aerospace & Defence questionnaire page loaded');
+        console.log('localStorage values:', {
+            selectedFramework: localStorage.getItem('selectedFramework'),
+            selectedSasbCategory: localStorage.getItem('selectedSasbCategory'),
+            selectedSasbIndustry: localStorage.getItem('selectedSasbIndustry')
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrushnAi - BRSR Questionnaire</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="framework-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h2>KrushnAi</h2>
+            </div>
+            <div class="nav-menu">
+                <!-- Navigation menu items can be added here -->
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="nav-link">Sign in</a>
+                <button class="btn-join">Join now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BRSR Framework Selection Section -->
+    <section class="framework-section">
+        <div class="framework-container">
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Report Type</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">BRSR Components</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Data Upload</div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <button class="back-button" id="back-to-report-type">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back to Report Type
+            </button>
+
+            <!-- Header -->
+            <div class="framework-header">
+                <h1 class="framework-title">Business Responsibility and Sustainability Report (BRSR)</h1>
+                <p class="framework-subtitle">
+                    Choose the components you want to include in your <span id="selected-report-type">BRSR report</span>. You can select multiple components for a comprehensive report.
+                </p>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="framework-grid">
+                <div class="framework-card action-card" data-action="questionnaire">
+                    <div class="framework-card-header">
+                        <div class="framework-icon brsr-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 9H9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="framework-content">
+                        <h3 class="framework-name">BRSR Questionnaire</h3>
+                        <p class="framework-description">
+                            Comprehensive questionnaire covering all SEBI-mandated BRSR sections including General Disclosures, Management Process Disclosures, and Principle-wise Performance Disclosures.
+                        </p>
+                        <div class="framework-tags">
+                            <span class="framework-tag">SEBI Compliant</span>
+                            <span class="framework-tag">NGRBC Principles</span>
+                        </div>
+                        <div class="action-hint">
+                            <span>Click to start questionnaire</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="framework-card action-card" data-action="upload">
+                    <div class="framework-card-header">
+                        <div class="framework-icon upload-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="framework-content">
+                        <h3 class="framework-name">Upload Reports</h3>
+                        <p class="framework-description">
+                            Upload existing sustainability reports, annual reports, or other relevant documents (up to 5 PDF files) to supplement your BRSR questionnaire responses.
+                        </p>
+                        <div class="framework-tags">
+                            <span class="framework-tag">PDF Support</span>
+                            <span class="framework-tag">AI Analysis</span>
+                        </div>
+                        <div class="action-hint">
+                            <span>Click to upload files</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Section (Hidden by default) -->
+            <div class="upload-section" id="upload-section" style="display: none;">
+                <div class="upload-header">
+                    <h3>Upload BRSR Reports</h3>
+                    <p>Upload up to 5 PDF reports to supplement your BRSR questionnaire responses. These could include annual reports, sustainability reports, or other relevant documents.</p>
+                </div>
+
+                <div class="upload-container">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4>Drop your PDF files here</h4>
+                        <p>or <button class="upload-button" id="browse-files">browse files</button></p>
+                        <div class="upload-constraints">
+                            <span>• Maximum 5 files</span>
+                            <span>• PDF format only</span>
+                            <span>• Maximum 10MB per file</span>
+                        </div>
+                        <input type="file" id="file-input" multiple accept=".pdf" style="display: none;">
+                    </div>
+
+                    <!-- Uploaded Files List -->
+                    <div class="uploaded-files" id="uploaded-files" style="display: none;">
+                        <h4>Uploaded Files</h4>
+                        <div class="files-list" id="files-list">
+                            <!-- Uploaded files will be listed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="upload-actions">
+                    <button class="btn-secondary" id="back-to-selection">Back to Selection</button>
+                    <button class="btn-secondary" id="clear-all-files" style="display: none;">Clear All</button>
+                    <button class="btn-primary" id="save-files">Save Files</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                © 2025 KrushnAi. Built for sustainability consultants.
+            </div>
+        </div>
+    </footer>
+
+    <script src="brsr-questionnaire-script.js?v=2025-08-28-2"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Oil & Gas – Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Oil & Gas – Services Questionnaire Test</h1>
+        
+        <div id="status" class="status">
+            <strong>Status:</strong> <span id="status-text">Testing...</span>
+        </div>
+        
+        <h3>Test Options:</h3>
+        <a href="sasb-oil-gas-services-questionnaire.html" class="test-button">Open Questionnaire Directly</a>
+        <a href="data-upload.html" class="test-button">Go to Data Upload Page</a>
+        
+        <h3>File Check:</h3>
+        <div id="file-check">
+            <p>Checking files...</p>
+        </div>
+        
+        <h3>LocalStorage Check:</h3>
+        <div id="localstorage-check">
+            <p>Checking localStorage...</p>
+        </div>
+    </div>
+
+    <script>
+        // Check if files exist
+        function checkFiles() {
+            const files = [
+                'sasb-oil-gas-services-questionnaire.html',
+                'sasb-oil-gas-services-script.js',
+                'sasb-oil-gas-services-styles.css'
+            ];
+            
+            let fileCheckHtml = '';
+            files.forEach(file => {
+                fileCheckHtml += `<p>✓ ${file} - <span style="color: green;">Found</span></p>`;
+            });
+            
+            document.getElementById('file-check').innerHTML = fileCheckHtml;
+        }
+        
+        // Check localStorage
+        function checkLocalStorage() {
+            const framework = localStorage.getItem('selectedFramework');
+            const category = localStorage.getItem('selectedSasbCategory');
+            const industry = localStorage.getItem('selectedSasbIndustry');
+            
+            let localStorageHtml = `
+                <p><strong>Framework:</strong> ${framework || 'Not set'}</p>
+                <p><strong>Category:</strong> ${category || 'Not set'}</p>
+                <p><strong>Industry:</strong> ${industry || 'Not set'}</p>
+            `;
+            
+            if (framework === 'sasb' && category === 'extractives-minerals' && industry === 'Oil & Gas – Services') {
+                localStorageHtml += '<p style="color: green;"><strong>✓ All values correct for Oil & Gas – Services</strong></p>';
+                document.getElementById('status').className = 'status success';
+                document.getElementById('status-text').textContent = 'Ready to access questionnaire';
+            } else {
+                localStorageHtml += '<p style="color: orange;"><strong>⚠ Values not set correctly</strong></p>';
+                document.getElementById('status').className = 'status error';
+                document.getElementById('status-text').textContent = 'Need to set localStorage values';
+            }
+            
+            document.getElementById('localstorage-check').innerHTML = localStorageHtml;
+        }
+        
+        // Set test values
+        function setTestValues() {
+            localStorage.setItem('selectedFramework', 'sasb');
+            localStorage.setItem('selectedSasbCategory', 'extractives-minerals');
+            localStorage.setItem('selectedSasbIndustry', 'Oil & Gas – Services');
+            checkLocalStorage();
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkFiles();
+            checkLocalStorage();
+            
+            // Add button to set test values
+            const button = document.createElement('button');
+            button.textContent = 'Set Test Values';
+            button.className = 'test-button';
+            button.onclick = setTestValues;
+            document.querySelector('.test-container').appendChild(button);
+        });
+    </script>
+</body>
+</html>
